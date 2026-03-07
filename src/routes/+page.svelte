@@ -9,6 +9,9 @@
 			topics = [...topics, topicInput.trim()];
 			topicInput = '';
 		}
+    else if (e.key === 'Enter' && !topicInput.trim()) {
+      submitTopics();
+    }
 	}
 
 	function removeTopic(index: number) {
