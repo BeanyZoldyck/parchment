@@ -54,25 +54,37 @@ class TopicsRequest(BaseModel):
 
 saved_topics: list[str] = []
 
-FIRST_NAMES = ["Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace", "Henry"]
-LAST_NAMES = [
-    "Smith",
-    "Johnson",
-    "Williams",
-    "Brown",
-    "Jones",
-    "Garcia",
-    "Miller",
-    "Davis",
+FIRST_NAMES = [
+    "Ada",
+    "Albert",
+    "Katherine",
+    "Nikola",
+    "Rosalind",
+    "Alan",
+    "Grace",
+    "Hedy",
 ]
+
+LAST_NAMES = [
+    "Lovelace",
+    "Einstein",
+    "Johnson",
+    "Tesla",
+    "Franklin",
+    "Turing",
+    "Hopper",
+    "Lamarr",
+]
+
 USERNAMES = [
-    "devguru",
-    "techwiz",
-    "codeMaster",
-    "byteQueen",
-    "pixelPusher",
-    "dataNinja",
-    "cloudSurfer",
+    "analytical_engine",
+    "relativity_pro",
+    "hidden_figure",
+    "alternating_current",
+    "double_helix",
+    "enigma_cracker",
+    "cobol_queen",
+    "frequency_hopper",
 ]
 
 POST_CONTENTS = [
