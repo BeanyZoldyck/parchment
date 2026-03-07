@@ -10,7 +10,7 @@
 		stats?: { replies?: number; retweets?: number; likes?: number };
 	};
 
-	let post = $state<Post | null>(null);
+	let posts = $state<Array<Post>>([]);
 	let loading = $state(true);
 	let error = $state<string | null>(null);
 
@@ -20,7 +20,7 @@
 		try {
 			const res = await fetch('http://localhost:5888/gen');
 			if (!res.ok) throw new Error('Failed to fetch');
-			post = (await res.json()) as Post;
+			posts.push((await res.json()) as Post);
 		} catch (e) {
 			error = e instanceof Error ? e.message : 'Unknown error';
 		} finally {
@@ -45,7 +45,7 @@
 			</button>
 		</div>
 
-		{#if loading}
+		{#if loading && !posts}
 			<div class="flex items-center justify-center py-12">
 				<div class="h-8 w-8 animate-spin rounded-full border-b-2 border-sky-500"></div>
 			</div>
@@ -53,8 +53,17 @@
 			<div class="rounded-lg border border-red-500 bg-red-900/30 p-4 text-red-400">
 				Error: {error}
 			</div>
-		{:else if post}
-		<XPost {post}></XPost>
+		{:else if posts}
+      {#each posts as post}
+        <XPost {post}></XPost>
+      {/each}
+		{:else if loading && posts}
+      {#each posts as post}
+        <XPost {post}></XPost>
+      {/each}
+			<div class="flex items-center justify-center py-12">
+				<div class="h-8 w-8 animate-spin rounded-full border-b-2 border-sky-500"></div>
+			</div>
 		{/if}
 	</div>
 </div>
