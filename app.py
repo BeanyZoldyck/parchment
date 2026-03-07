@@ -1,0 +1,90 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+import random
+
+app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+FIRST_NAMES = ["Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace", "Henry"]
+LAST_NAMES = [
+    "Smith",
+    "Johnson",
+    "Williams",
+    "Brown",
+    "Jones",
+    "Garcia",
+    "Miller",
+    "Davis",
+]
+USERNAMES = [
+    "devguru",
+    "techwiz",
+    "codeMaster",
+    "byteQueen",
+    "pixelPusher",
+    "dataNinja",
+    "cloudSurfer",
+]
+
+POST_CONTENTS = [
+    "Just shipped a new feature! The team worked late but it was worth it. 🚀 #coding #devlife",
+    "Hot take: tabs are better than spaces. Fight me.",
+    "Spent 3 hours debugging only to find a missing semicolon. Classic.",
+    "New project idea: an app that orders coffee for you when you're tired. Who's with me?",
+    "The documentation said it would work. It did not work.",
+    "Debugging is like being a detective in a crime movie where you're also the murderer.",
+    "Monday mood: coffee + code + hope for the best ☕💻",
+    "Finally fixed that bug that's been haunting me for days. The solution was simple.",
+    "Learning Rust has been a journey. My brain hurts but I'm growing.",
+    "AI won't replace developers, but developers who use AI will replace those who don't.",
+    "Code review tip: be kind. We're all learning.",
+    "The best code is the code you don't have to write.",
+    "Controversial opinion: comments in code are a sign of good communication, not bad code.",
+    "Just discovered my side project has users. Time to pretend I planned this.",
+    "Debugging production at 2am really builds character.",
+]
+
+IMAGES = [
+    "https://picsum.photos/seed/1/600/400",
+    "https://picsum.photos/seed/2/600/400",
+    "https://picsum.photos/seed/3/600/400",
+    "https://picsum.photos/seed/4/600/400",
+    "https://picsum.photos/seed/5/600/400",
+    None,
+    None,
+    None,
+]
+
+
+def generate_post():
+    first_name = random.choice(FIRST_NAMES)
+    last_name = random.choice(LAST_NAMES)
+    username = random.choice(USERNAMES) + str(random.randint(100, 999))
+
+    hours_ago = random.randint(0, 23)
+    timestamp = f"{hours_ago}h"
+    if hours_ago == 0:
+        timestamp = f"{random.randint(1, 59)}m"
+
+    return {
+        "author": {"name": f"{first_name} {last_name}", "username": username},
+        "content": random.choice(POST_CONTENTS),
+        "image": random.choice(IMAGES),
+        "timestamp": timestamp,
+        "stats": {
+            "replies": random.randint(0, 150),
+            "retweets": random.randint(0, 500),
+            "likes": random.randint(10, 2000),
+        },
+    }
+
+
+@app.get("/gen")
+def gen():
+    return generate_post()
