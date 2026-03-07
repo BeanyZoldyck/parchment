@@ -32,7 +32,7 @@
 <div class="flex min-h-screen items-center justify-center bg-black p-4 text-white">
 	<div class="w-full max-w-md">
 		<div class="mb-8 text-center">
-			<h1 class="mb-2 text-3xl font-bold">Luigi</h1>
+			<h1 class="mb-2 text-3xl font-bold">Parchment</h1>
 			<p class="text-gray-500">What are you interested in?</p>
 		</div>
 
