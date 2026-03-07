@@ -32,6 +32,9 @@
 
 	onMount(() => {
 		fetchPost();
+		fetchPost();
+		fetchPost();
+		fetchPost();
 
 		observer = new IntersectionObserver(
 			(entries) => {
@@ -62,8 +65,7 @@
 				onclick={fetchPost}
 				class="rounded-full bg-sky-500 px-4 py-2 text-sm font-semibold transition-colors hover:bg-sky-600"
 			>
-				Generate New Post
-			</button>
+				Generate New Post </button>
 		</div>
 
 		{#if loading && posts.length === 0}
