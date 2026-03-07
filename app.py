@@ -1,9 +1,44 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+import google.generativeai as genai
 import random
+from groq import Groq
+import os
+from dotenv import load_dotenv
 
 app = FastAPI()
+load_dotenv()
+
+client = Groq(
+    api_key=os.environ.get("GROQ_API_KEY"),
+)
+
+
+def generate(topic: str) -> str:
+    """
+    Takes a topic and generates a post on it using the Gemini API.
+    """
+    # Using gemini-1.5-flash as it is fast and highly capable for text processing
+    # model = genai.GenerativeModel("gemini-2.5-flash")
+
+    prompt = (
+        f"Please generate a shortform post about {topic}"
+        "Make the post educational in nature, giving new insight or knowledge to someone interested in the topic"
+        "and do not use markdown blocks or em dashes, give only the post content:\n\n"
+    )
+    chat_completion = client.chat.completions.create(
+        messages=[
+            {
+                "role": "user",
+                "content": prompt,
+            }
+        ],
+        model="llama-3.1-8b-instant",
+    )
+
+    return chat_completion.choices[0].message.content or ""
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -67,6 +102,15 @@ IMAGES = [
     None,
     None,
     None,
+    None,
+    None,
+    None,
+    None,
+    None,
+    None,
+    None,
+    None,
+    None,
 ]
 
 
@@ -79,11 +123,12 @@ def generate_post():
     timestamp = f"{hours_ago}h"
     if hours_ago == 0:
         timestamp = f"{random.randint(1, 59)}m"
-
+    image = random.choice(IMAGES)
     return {
         "author": {"name": f"{first_name} {last_name}", "username": username},
-        "content": random.choice(POST_CONTENTS),
-        "image": random.choice(IMAGES),
+        "content": generate(random.choice(saved_topics))
+        + ("\n here is a random image." if image else ""),
+        "image": image,
         "timestamp": timestamp,
         "stats": {
             "replies": random.randint(0, 150),
