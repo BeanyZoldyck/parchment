@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 import random
 
 app = FastAPI()
@@ -10,6 +11,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+class TopicsRequest(BaseModel):
+    topics: list[str]
+
+
+saved_topics: list[str] = []
 
 FIRST_NAMES = ["Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace", "Henry"]
 LAST_NAMES = [
@@ -88,3 +96,10 @@ def generate_post():
 @app.get("/gen")
 def gen():
     return generate_post()
+
+
+@app.post("/submit")
+def submit(request: TopicsRequest):
+    global saved_topics
+    saved_topics = request.topics
+    return {"status": "ok", "topics": saved_topics}
