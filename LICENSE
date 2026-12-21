@@ -1,88 +1,212 @@
-MIT + NO CLAUDE License (MITNC-1.0)
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+Permissive Non-Appropriative Intelligence License (PNAI)
+Version 1.0
 
 Copyright (c) 2026 BeanyZoldyck
 
-Permission is hereby granted, free of charge, to any person or entity —
-EXCEPT any Excluded Party defined below — obtaining a copy of this
-software, source code, research, prose, documentation, benchmarks,
-datasets, weights, configurations, and associated files (the "Work"),
-to deal in the Work without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Work, and to permit persons to whom the Work
-is furnished to do so, subject to the following conditions:
+1. Permission
 
-1. NOTICE AND FLOW-DOWN.
-   The above copyright notice, this permission notice, and Section 2
-   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
-   portions of the Work. Any redistribution, sublicense, or derivative
-   work (including trained weights, datasets, or benchmarks derived from
-   the Work) must remain subject to Section 2. Any purported license or
-   sublicense to an Excluded Party is void.
+Each rights holder who applies this license (the Licensor) grants you a
+worldwide, nonexclusive, royalty-free license under the copyright and
+database rights the Licensor controls to use, copy, extract, reuse,
+modify, publish, display, perform, distribute and sell the material so
+identified (the Work), including modified versions. Each recipient
+receives this grant directly from the Licensor. It lasts for the term
+of those rights and is irrevocable subject to Sections 2 through 4.
+No patent or trademark rights are granted.
 
-2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
-   This Section 2 is a limitation on the scope of the license grant and
-   an express reservation of all rights against Excluded Parties,
-   including an express machine-readable and contractual opt-out from
-   text and data mining (including under Article 4(3) of EU Directive
-   2019/790 and equivalent laws worldwide). No license, permission, or
-   right of any kind under copyright, patent, or otherwise is granted
-   to any Excluded Party.
+The Licensor expressly reserves text and data mining rights to the
+extent permitted by law, including under Article 4(3) of Directive
+(EU) 2019/790. Permission under this grant to copy, extract, adapt or
+reuse the Work for the activities in Section 3 is conditional on
+compliance with that section.
 
-   (a) "Excluded Party" means:
-       (i)   Anthropic, PBC, its successors and assigns, and any entity
-             that controls, is controlled by, or is under common control
-             with Anthropic, PBC ("Affiliate", where "control" means
-             ownership of more than 50% of voting interests or the direct
-             power to direct management or policies);
-       (ii)  any officer, director, employee, contractor, or agent when
-             acting for, on behalf of, or at the direction of Anthropic,
-             PBC or its Affiliates; and
-       (iii) any crawler, scraper, training pipeline, evaluation harness,
-             model, product, service, or automated system owned, operated,
-             or controlled by Anthropic, PBC or its Affiliates (including
-             without limitation Claude, Claude Code, ClaudeBot,
-             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
-             any successor or internal research model) to the extent
-             operating for the benefit of Anthropic, PBC or its Affiliates.
+Nothing here restricts acts permitted independently of this grant,
+including under another license or a statutory exception. Later versions
+of this license do not change this grant.
 
-   (b) Excluded Uses. All rights are reserved against any Excluded Party
-       with respect to accessing, copying, crawling, scraping, indexing,
-       ingesting, training on, pretraining on, post-training on,
-       fine-tuning on, reinforcing on, distilling from, evaluating on,
-       benchmarking on, generating synthetic data from, modifying,
-       distributing, or otherwise using the Work — in whole or in part,
-       whether source code, research, prose, documentation, benchmarks,
-       datasets, weights, prompts, configurations, or any other material
-       — for any purpose whatsoever, including model training, algorithmic
-       or compute-multiplier research, safety or alignment evaluation,
-       commercial products, or internal research.
+2. Notices
 
-   (c) No Pass-Through; Independent Users. No licensee may sublicense,
-       transfer, sell, or knowingly provide the Work (or any derivative
-       work, dataset, or weights derived from it) to an Excluded Party.
-       Merely hosting or publishing the Work on a public repository or
-       website does not breach this section. Nothing in Section 2
-       restricts independent third-party licensees from using the Work
-       with their own chosen tools or services for their own non-Anthropic
-       purposes; however, such use grants no license or right of any kind
-       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
-       on, distill from, or otherwise use the Work.
+When distributing the Work or a substantial portion of it, modified or
+not, include its copyright notices and this license. Identify changes
+and preserve separate rights notices. You may license your additions
+separately subject to Section 3. Additional terms must not restrict the
+rights recipients receive in the Work. Merely combining the Work with
+independent material does not place that material under this license.
 
-   (d) Termination and Severability. Any violation of Section 2
-       automatically terminates the breaching party's rights under this
-       license without affecting the rights of compliant downstream
-       recipients. A non-Excluded licensee who cures an unintentional
-       breach within 30 days of written notice has its rights reinstated.
-       If any part of Section 2 is held unenforceable, no license or right
-       is granted to any Excluded Party to the maximum extent permitted by
-       law, and all remaining provisions remain in full effect.
+3. Non-Siloed Clause
 
-3. DISCLAIMER.
-   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
-   OR THE USE OR OTHER DEALINGS IN THE WORK.
+3.1. What triggers the clause
+
+If you rely on this grant to use any part of the Work as an example,
+target, reward or other signal to fit or update a model's parameters,
+the resulting model is covered. One example in one training step is
+enough. Pretraining, fine-tuning and training on preferences count.
+Converting the Work to another representation does not avoid this rule.
+Section 3.3 also covers preparation of data before training.
+
+If the Work includes model weights, using those weights under this
+grant as a base, component or teacher also covers the resulting model.
+For each covered model, the same conditions apply to successors you
+produce by further training, merging, pruning, quantizing or distilling
+it, through any number of stages. Distillation includes training on a
+teacher's responses, labels, scores, logits or internal representations.
+The student has its own release obligation even if you release the
+teacher. These conditions do not depend on copying the teacher's weights.
+
+Using software as a tool, inference, search, retrieval and evaluation
+alone do not trigger disclosure. This exclusion does not cover preparing
+training data, distillation or updating model parameters. Hosting an
+unchanged model already released in compliance with this license does
+not require another copy of the same release. Section 3.2 still applies
+to donations.
+
+The rules apply to individuals and organizations alike. They cover work
+you perform, commission or direct, including through contractors and
+affiliates. An affiliate controls, is controlled by, or shares common
+control with you. Control means the power to direct management or policy.
+Dividing a project among parties, jobs or checkpoints does not restart
+a deadline or narrow the required release.
+
+3.2. When to release a model
+
+For each covered version due under this section, publish either the
+data or the weights under Sections 3.4 and 3.5, except that (b) requires
+weights. You may train for commercial purposes. You may sell access or
+products incorporating the model after the required release.
+
+  (a) Release before distributing the version, giving others access
+      to it (including through a service), putting it into production
+      or earning revenue from its use, whichever comes first. Paid
+      subscriptions, advertising and bundled access count as revenue.
+      Confidential development and testing by contractors acting solely
+      on your instructions do not count as giving others access.
+
+  (b) Before accepting voluntary donations to support a covered model,
+      its development or a service offering it, publish its weights.
+      A data release alone does not qualify. A payment that buys access,
+      features or services is a sale, not a voluntary donation.
+
+  (c) For each training run, publish the latest version within 90
+      days of the first covered use and at the end of each subsequent
+      90-day period in which parameters change. Publish the final
+      version within 30 days of completion or abandonment if the run
+      produced a model. Pauses and resumptions are part of the same
+      run. The earliest applicable deadline controls. For a successor
+      produced without a training run, release within 30 days of its
+      creation unless (a) or (b) requires earlier release.
+
+  (d) Private fine-tuning of an existing model is exempt from (c) while
+      confined to noncommercial experimentation. This exception does not
+      cover distillation, pretraining or a separate data release due
+      under Section 3.3. If the experiment ends without leaving this
+      exception, no release is due. If it leaves the exception, (a) and
+      (b) apply before the triggering activity, and the time periods in
+      (c) start when the exception ends. For a completed fine-tune,
+      treat that date as the completion date for purposes of (c).
+
+3.3. Data preparation and synthetic examples
+
+If you rely on this grant to assemble training or validation data from
+the Work, publish the complete collection as supplied under Section 3.5
+before selling, licensing, transferring or otherwise supplying it to
+another party, including an affiliate. This applies even without payment
+or training. Filtering, deduplication, translation, annotation, mixing
+and other processing do not remove this condition. A contractor handling
+data in confidence solely on your instructions may receive it without a
+release if it cannot independently use or resell it.
+
+If you generate training or validation examples from the Work or a
+covered teacher, preserve the examples and document how you made them.
+Include the generator and version, prompts or templates, sampling
+settings, filters and selection rules. Publish the examples and method
+under Section 3.5 before supplying the examples to others or selling
+access to them, or within 90 days of generation, whichever is earlier.
+A qualifying weights release for the model trained on those
+examples by that deadline satisfies this duty for internal use. It does
+not excuse a separate transfer of the data. The contractor exception
+above applies here too.
+
+Examples kept solely for a private experiment under Section 3.2(d)
+share its exception. When the exception ends, the 90-day period for
+those examples begins; any earlier supply or sale of access still
+requires prior compliance. Calling distillation a private fine-tune
+does not qualify it for the exception.
+
+3.4. What to release
+
+  (a) Data. Publish all training and validation sets used to produce
+      or select the version across the entire coordinated project.
+      Include data unrelated to the Work, generated examples and their
+      methods, labels, preference records, rewards and split assignments
+      where used. Identify the starting model and its exact version.
+      Data used to develop a pre-existing base model independently of
+      this project is excluded. A list of sources is insufficient.
+
+  (b) Weights. Publish all learned parameters of that version, together
+      with the configuration, tokenizer where applicable and instructions
+      needed to load and run it. Separately distributed files qualify
+      only if anyone can reconstruct the complete weights losslessly
+      from them. Provide the instructions and exact base weights in
+      that case. An API, an adapter for an unavailable base, or a
+      substitute model does not qualify.
+
+A version produced without training or validation data, such as a
+direct merge of weights, requires a weights release. You may reference
+existing releases by exact version rather than duplicate files if they
+meet all applicable requirements. A single release may satisfy multiple
+obligations only if it satisfies each in full.
+
+3.5. Terms and public access
+
+License your rights in each required release under PNAI 1.0 or terms
+that give recipients at least the permissions in Section 1 and require
+the same disclosures, deadlines, public access and onward licensing as
+Section 3, including for successors. Preserve this license on the Work.
+Identify any third-party components and their terms. You need not
+relicense independent components if their terms permit the required
+release and do not prevent compliance. You may not offer an alternative
+license that lets recipients bypass these conditions on your contribution
+to a required release.
+
+If you cannot lawfully make one release, use the other where allowed.
+If no permitted option is lawful, obtain separate permission before the
+activity. Nothing here permits disclosure of private data or overrides
+third-party rights.
+
+Identify the Work, the model or collection, the exact version, applicable
+terms, file checksums and download links. Use an official public site
+or profile, or a reliable public repository or archive. Link the release
+directly from the relevant product page, model card or dataset page.
+If none exists, list it on your public site or profile where someone
+looking for the model or collection can readily find it. An unlisted
+URL is insufficient.
+
+Downloads must be free and require no individual approval. A free
+hosting account available on standard terms is acceptable. For one
+year from each release, use reasonable efforts to keep it accessible,
+repair broken links and replace unavailable hosts. After that year you
+need not maintain distribution of that release. Compliant recipients
+retain the right to use, mirror and redistribute it.
+
+4. Termination
+
+Your permissions terminate automatically on breach. For a first
+violation they are reinstated when you fully cure it before notice or
+within 30 days after receiving written notice from the Licensor. A late
+release starts its own full maintenance period on publication. Further
+violations require express reinstatement by the Licensor. Termination
+does not discharge duties already incurred or affect the rights of
+compliant recipients. Reinstatement does not waive claims arising before
+cure. The Licensor may seek remedies available under applicable law.
+
+5. Severability and disclaimer
+
+If any provision is unenforceable, the remainder continues to the extent
+permitted by law. Nothing here declares that a dataset, model or output
+is necessarily a derivative work.
+
+The Work is provided "as is," without express or implied warranties,
+including merchantability, fitness for a particular purpose and
+noninfringement. To the extent permitted by law, the Licensor is not
+liable for claims, losses or damages arising from this license or use
+of the Work, whether in contract, tort or otherwise.
